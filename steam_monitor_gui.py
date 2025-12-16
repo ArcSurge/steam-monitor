@@ -135,7 +135,7 @@ class MainWindow(QMainWindow):
 
     def _setup_title(self):
         """设置标题"""
-        title = QLabel("Steam自动关机")
+        title = QLabel("Steam Monitor")
         title.setAlignment(Qt.AlignmentFlag.AlignCenter)
         title.setStyleSheet(self._get_title_style_sheet())
         self._layout.addWidget(title)
@@ -152,7 +152,7 @@ class MainWindow(QMainWindow):
     def _setup_list_areas(self):
         """设置列表区域"""
         # 上侧（源区域）
-        top_frame = QGroupBox("下载管理")
+        top_frame = QGroupBox("下载区")
         top_layout = QVBoxLayout(top_frame)
         self._top_list = AutoResizeList()  # 使用自定义的自适应列表
         # 原生拖放配置
@@ -166,7 +166,7 @@ class MainWindow(QMainWindow):
         self._splitter.addWidget(top_frame)
 
         # 下侧（目标区域）
-        bottom_frame = QGroupBox("待监测游戏")
+        bottom_frame = QGroupBox("监测区")
         bottom_layout = QVBoxLayout(bottom_frame)
         self._bottom_list = QListWidget()  # 下方面板使用普通列表
         # 原生拖放配置
@@ -178,7 +178,7 @@ class MainWindow(QMainWindow):
         self._bottom_list.setDragDropMode(QAbstractItemView.DragDropMode.DragDrop)
         bottom_layout.addWidget(self._bottom_list)
 
-        self._btm_ph = QLabel("将待监测游戏拖放到这里")
+        self._btm_ph = QLabel("将待监测项拖放到这里")
         self._btm_ph.setObjectName("btm_ph")
         self._btm_ph.setAlignment(Qt.AlignmentFlag.AlignCenter)
         bottom_layout.addWidget(self._btm_ph)
